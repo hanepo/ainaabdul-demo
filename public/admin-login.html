@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale-1.0" />
+    <title>Admin Access - AINATIONS Hub</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" type="image/png" href="./images/LOGOAINATIONS.png">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="./images/LOGOAINATIONS.png" alt="Ainations FC Logo" />
+                <span>AINATIONS</span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="form-container">
+            <form id="admin-login-form">
+                <h2>Admin Access Required</h2>
+                <p class="form-subtitle">Please enter the password to view submissions.</p>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required />
+                </div>
+
+                <button type="submit" class="form-button">Enter</button>
+                <p id="error-message" class="error-text"></p>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>Copyright © 2025 Ainations Entertainment (M) Sdn. Bhd.</p>
+    </footer>
+
+    <script src="js/admin-login.js" type="module"></script>
+</body>
+</html>

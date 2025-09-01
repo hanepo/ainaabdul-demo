@@ -1,0 +1,920 @@
+/* --- Google Fonts Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Lato:wght@400;700&display=swap');
+
+/* --- Global Styles & Variables --- */
+:root {
+    --primary-color: #FFBF00;
+    /* Amber Gold */
+    --primary-rgb: 255, 191, 0;
+    /* RGB version of Amber Gold */
+    --primary-hover: #FFD44C;
+    /* Lighter Gold */
+    --dark-bg: #121212;
+    --light-dark-bg: #1a1a1a;
+    --card-bg: #242424;
+    --text-light: #FFFFFF;
+    --text-medium: #E0E0E0;
+    --text-dark: #888888;
+    --border-color: #555555;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Lato', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+main {
+    flex-grow: 1;
+}
+
+/* --- Header & Navigation Bar --- */
+header {
+    background-color: rgba(18, 18, 18, 0.8);
+    padding: 1rem 5%;
+    position: fixed;
+    width: 100%;
+    backdrop-filter: blur(10px);
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo img {
+    height: 40px;
+    width: auto;
+}
+
+.logo span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 2rem;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* --- Hero Section (Home Page) --- */
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100vh;
+    padding: 0 5%;
+    background-image: linear-gradient(rgba(18, 18, 18, 0.7), rgba(18, 18, 18, 0.7)), url('../images/AINATIONSWALLPAPER.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    max-width: 800px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    color: var(--text-medium);
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-3px);
+}
+
+.cta-button.secondary {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    margin-top: 1rem;
+}
+
+.cta-button.secondary:hover {
+    background-color: var(--primary-color);
+}
+
+.card-button {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: #121212; /* Dark color for better contrast on gold */
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    border: none;
+}
+
+.card-button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* --- Registration Page Styles --- */
+.main-content {
+    padding-top: 120px;
+    padding-bottom: 60px;
+}
+
+.form-container-full {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--light-dark-bg);
+    padding: 3rem;
+    border-radius: 10px;
+}
+
+.form-container-full h2 {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.form-subtitle {
+    text-align: center;
+    color: var(--text-medium);
+    margin-bottom: 2.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: #333333;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    color: var(--text-light);
+    font-size: 1rem;
+    font-family: 'Lato', sans-serif;
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-button {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form-button:hover {
+    background-color: var(--primary-hover);
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #000000;
+    text-align: center;
+    padding: 2rem 5%;
+}
+
+footer p {
+    color: var(--text-dark);
+}
+
+/* --- Events Hub Page Styles --- */
+/* MODIFICATION: Added .event-container */
+.event-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+.event-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+.event-card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.event-card-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.event-card-content h3 {
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 0.5rem;
+}
+.event-card-content .event-date {
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+.event-card-content .event-venue {
+    color: var(--text-medium);
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+/* --- Success Modal --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    padding: 2rem 3rem;
+    border-radius: 10px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+}
+
+.modal-content h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+.modal-content p {
+    color: var(--text-medium);
+    margin-bottom: 2rem;
+}
+
+.modal-content button {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.modal-content button:hover {
+    background-color: var(--primary-hover);
+}
+
+/* --- Admin Page Styles --- */
+.admin-container {
+    max-width: 95%;
+    margin: 0 auto;
+    padding: 0 1rem;
+    text-align: center;
+}
+
+.admin-container h1 {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.admin-container p {
+    color: var(--text-medium);
+    margin-bottom: 2rem;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+/* --- Admin Tab Styles --- */
+.admin-tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+    gap: 1rem;
+}
+
+.tab-button {
+    padding: 10px 20px;
+    background-color: #333;
+    border: 1px solid var(--border-color);
+    color: var(--text-medium);
+    cursor: pointer;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.tab-button.active {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border-color: var(--primary-color);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* --- New styles for alignment --- */
+/* --- Admin Header Button Styles --- */
+.tab-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap; /* Allows buttons to wrap on small screens */
+    gap: 1rem; /* Adds space between items when they wrap */
+}
+
+.tab-header h2 {
+    margin: 0;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 1rem; /* Space between the two buttons */
+}
+
+.export-button {
+    background-color: #1D6F42; /* A nice green for Excel */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.export-button:hover {
+    background-color: #144D2E;
+}
+
+.delete-button {
+    background-color: #D32F2F;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    /* No float or margin-bottom needed here anymore */
+}
+
+.delete-button:hover {
+    background-color: #B71C1C;
+}
+
+/* --- Admin Login Page Styles --- */
+.error-text {
+    color: #E57373;
+    margin-top: 1rem;
+    text-align: center;
+    height: 1em;
+}
+
+/* --- Login & Admin Login Page Styles --- */
+.form-container {
+    max-width: 450px;
+    margin: 0 auto;
+    background-color: var(--light-dark-bg);
+    padding: 3rem;
+    border-radius: 10px;
+}
+
+.form-container h2 {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* --- Admin Search Bar Styles --- */
+.search-container {
+    margin-bottom: 2rem;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#search-input, #orkestra-search-input, #rtm-search-input {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: #333;
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    /* Pill shape */
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+#search-input::placeholder, #orkestra-search-input::placeholder, #rtm-search-input::placeholder {
+    color: var(--text-dark);
+}
+
+/* --- Action Buttons in Table --- */
+.actions-cell {
+    text-align: center;
+}
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px 10px;
+    margin: 0 5px;
+    font-size: 1rem;
+    color: var(--text-medium);
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+.action-btn:hover {
+    transform: scale(1.2);
+}
+.action-btn.edit-btn:hover {
+    color: #4CAF50; /* Green */
+}
+.action-btn.delete-btn:hover {
+    color: #F44336; /* Red */
+}
+
+/* --- Modal Styles (Generic) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    padding: 1rem;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-content.modal-lg {
+    max-width: 800px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.close-modal:hover {
+    color: var(--text-light);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* --- Modal Specifics (Delete Confirmation) --- */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.modal-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.modal-button.secondary {
+    background-color: #555;
+    color: var(--text-light);
+}
+.modal-button.secondary:hover {
+    background-color: #777;
+}
+.modal-button.danger {
+    background-color: #D32F2F;
+    color: white;
+}
+.modal-button.danger:hover {
+    background-color: #B71C1C;
+}
+
+
+/* --- Event Page Telegram Notice --- */
+.telegram-notice {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    background-color: var(--card-bg);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 5px;
+    text-align: center;
+}
+
+.telegram-notice p {
+    margin-bottom: 1rem;
+    color: var(--text-medium);
+}
+
+.telegram-link {
+    display: inline-block;
+    background-color: #2AABEE;
+    /* Telegram Blue */
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    transition: background-color 0.3s ease;
+}
+
+.telegram-link:hover {
+    background-color: #1F98D5;
+}
+
+.telegram-notice .disclaimer {
+    font-size: 0.9em;
+    font-style: italic;
+    color: var(--text-dark);
+}
+
+.telegram-notice .thank-you {
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.social-links {
+    margin: 15px 0;
+}
+
+.social-links a {
+    margin: 0 10px;
+    font-size: 28px;
+    display: inline-block;
+    transition: transform 0.3s ease, color 0.3s ease;
+    color: #ccc;
+    /* default gray */
+}
+
+/* Hover effects with brand colors */
+.social-links a:hover {
+    transform: scale(1.2);
+}
+
+.social-links a[aria-label="Instagram"]:hover {
+    color: #E1306C;
+}
+
+.social-links a[aria-label="Linktree"]:hover {
+    color: #43E660;
+}
+
+.social-links a[aria-label="TikTok"]:hover {
+    color: #69C9D0;
+}
+
+.social-links a[aria-label="YouTube"]:hover {
+    color: #FF0000;
+}
+
+.social-links a[aria-label="X (Twitter)"]:hover {
+    color: #1DA1F2;
+}
+
+/* --- Form Error Message Style --- */
+.error-text-form {
+    color: #E57373; /* A soft red color */
+    font-size: 0.9em;
+    margin-top: 8px;
+    height: 1em; /* Prevents layout shift when message appears */
+}
+
+/* --- Events Hub Page Styles --- */
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+.event-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+.event-card:hover {
+    transform: translateY(-5px);
+}
+.event-card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.event-card-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.event-card-content h3 {
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 0.5rem;
+}
+.event-card-content .event-date {
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+.event-card-content .event-venue {
+    color: var(--text-medium);
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+/* --- Event Poster Page Styles --- */
+.event-poster-image {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto 2rem auto;
+    display: block;
+    border-radius: 10px;
+}
+
+/* --- Event Closed/Full Message --- */
+.event-closed-container {
+    text-align: center;
+    padding: 3rem 2rem;
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    border: 2px dashed var(--border-color);
+    margin-top: 2rem;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.event-closed-container .closed-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    animation: pulseIcon 2s infinite ease-in-out;
+}
+
+.event-closed-container h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+.event-closed-container p {
+    color: var(--text-medium);
+    margin-bottom: 1.5rem;
+}
+
+.event-closed-container .follow-us {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    margin-bottom: 0;
+}
+
+/* --- New Form Group Styles for Radio Buttons --- */
+.radio-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.radio-group input[type="radio"] {
+    margin-right: 10px;
+    width: auto; /* Override default width */
+}
+
+.radio-group label {
+    margin-bottom: 0; /* Override default margin */
+    font-weight: normal; /* Make it less bold than main labels */
+}
+
+/* Utility class to hide elements */
+.hidden {
+    display: none;
+}
+
+@keyframes pulseIcon {
+    0% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+
+    /* --- General Mobile Layout --- */
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    nav ul {
+        justify-content: center;
+        width: 100%;
+    }
+
+    nav ul li {
+        margin: 0 0.75rem;
+    }
+
+    .form-container-full,
+    .social-container,
+    .admin-container {
+        padding: 2rem 1rem;
+    }
+
+    .search-container {
+        padding: 0 1rem;
+    }
+
+    /* --- CORRECTED: Admin Tables (Card View for BOTH tables) --- */
+    #registrations-table thead,
+    #event-table thead {
+        display: none;
+    }
+
+    #registrations-table,
+    #event-table,
+    #registrations-table tbody,
+    #event-table tbody,
+    #registrations-table tr,
+    #event-table tr,
+    #registrations-table td,
+    #event-table td {
+        display: block;
+        width: 100%;
+    }
+
+    #registrations-table tr,
+    #event-table tr {
+        margin-bottom: 1.5rem;
+        border: 1px solid #444;
+        border-radius: 8px;
+        background-color: var(--card-bg);
+        overflow: hidden;
+    }
+
+    #registrations-table td,
+    #event-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: right;
+        padding: 12px 15px;
+        border: none;
+        border-bottom: 1px solid #444;
+    }
+
+    #registrations-table tr td:last-child,
+    #event-table tr td:last-child {
+        border-bottom: none;
+    }
+
+    #registrations-table td::before,
+    #event-table td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        text-align: left;
+        color: var(--text-medium);
+        padding-right: 1rem;
+    }
+
+    /* Card Header Styling */
+    #registrations-table tr td:first-child,
+    #event-table tr td:first-child {
+        background-color: #333;
+        font-weight: bold;
+        color: var(--text-light);
+    }
+
+    /* Highlight Name Styling */
+    #registrations-table tr td:nth-child(2),
+    #event-table tr td:nth-child(3) {
+        /* Note: It's the 3rd column in the event table */
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: var(--primary-color);
+    }
+}

@@ -1,0 +1,114 @@
+/* --- Admin Page Specific Styles --- */
+
+/* --- Table Enhancements (Applies to all admin tables for consistency) --- */
+#orkestra-table, #rtm-table, #registrations-table {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    border-collapse: separate; /* Important for border-radius to work */
+    border-spacing: 0;
+}
+
+#orkestra-table th, 
+#orkestra-table td,
+#rtm-table th,
+#rtm-table td,
+#registrations-table th,
+#registrations-table td {
+    padding: 10px 8px;
+    text-align: center;
+    vertical-align: middle;
+    border-bottom: 1px solid #444;
+    font-size: 14px;
+}
+
+#orkestra-table thead th,
+#rtm-table thead th,
+#registrations-table thead th {
+    background: linear-gradient(135deg, #333, #444);
+    color: var(--primary-color);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+#orkestra-table tbody tr:nth-of-type(even),
+#rtm-table tbody tr:nth-of-type(even),
+#registrations-table tbody tr:nth-of-type(even) {
+    background-color: #2a2a2a;
+}
+
+#orkestra-table tbody tr:hover,
+#rtm-table tbody tr:hover,
+#registrations-table tbody tr:hover {
+    background-color: rgba(255, 191, 0, 0.15); /* soft gold highlight */
+    transition: background-color 0.3s ease;
+}
+
+/* --- Orkestra Table Specific Highlights --- */
+
+/* Highlight 'Referred By' column */
+#orkestra-table td:nth-child(6) {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Style 'Status' column */
+#orkestra-table td:nth-child(5) {
+    font-style: italic;
+    color: #4CAF50; /* Green for status */
+}
+
+/* Child rows (people referred by someone) */
+#orkestra-table tr.child-row td {
+    background-color: rgba(255, 191, 0, 0.05); /* faint gold tint */
+    font-size: 0.9rem;
+}
+
+/* Add connector symbol before the first cell of a child row */
+#orkestra-table tr.child-row td:first-child {
+    position: relative;
+    padding-left: 35px; /* Indent to show hierarchy */
+}
+
+#orkestra-table tr.child-row td:first-child::before {
+    content: "↳";
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* --- Referral Summary Box --- */
+.referral-summary-container {
+    background-color: var(--light-dark-bg);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.referral-summary-container h3 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.referral-summary-container ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.referral-summary-container li {
+    margin-bottom: 0.5rem;
+    color: var(--text-medium);
+}
+
+.referral-summary-container strong {
+    color: var(--text-light);
+}

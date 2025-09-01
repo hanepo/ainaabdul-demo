@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - AINATIONS Hub</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">
+          <img src="./images/LOGOAINATIONS.png" alt="Ainations FC Logo" />
+          <span>AINATIONS</span>
+        </div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="mediasocial.html">Social Media</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <div class="form-container-full">
+        <form id="registration-form">
+          <h2>Pendaftaran Rasmi Ainations FC</h2>
+          <p class="form-subtitle">Sila lengkapkan semua maklumat di bawah.</p>
+
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="Contoh: abcd@gmail.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="fullname">Nama Penuh *</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Contoh: Ainations Bin Fan Club" required />
+          </div>
+
+          <div class="form-group">
+            <label for="nickname">Nama Panggilan *</label>
+            <input type="text" id="nickname" name="nickname" placeholder="Contoh: Aina Abdul" required />
+          </div>
+
+          <div class="form-group">
+            <label for="location">Daerah dan Negeri Tempat Tinggal *</label>
+            <input type="text" id="location" name="location" placeholder="Contoh: Seremban, Negeri Sembilan" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">No. Telefon (WhatsApp) *</label>
+            <input type="tel" id="phone" name="phone" placeholder="Contoh: 012-3456789" required />
+          </div>
+
+          <div class="form-group">
+            <label for="telegram">Telegram ID *</label>
+            <input type="text" id="telegram" name="telegram" placeholder="Contoh: @ainations (Pastikan public)" required />
+          </div>
+
+          <div class="form-group">
+            <label for="profession">Pekerjaan / Pengajian *</label>
+            <input type="text" id="profession" name="profession" placeholder="Bekerja / Belajar" required />
+          </div>
+
+          <div class="form-group">
+            <label for="birthdate">Tarikh Lahir *</label>
+            <input type="date" id="birthdate" name="birthdate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="social_media">Akaun Sosial Media (IG / TikTok / X) *</label>
+            <textarea id="social_media" name="social_media" placeholder="Pastikan akaun anda Public. &#10;Contoh: IG: @ainations, TikTok: @ainations" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="question_how_long">Sejak bila anda meminati Aina Abdul? *</label>
+            <textarea id="question_how_long" name="question_how_long" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="question_why_join">Kenapa anda mahu sertai Ainations? *</label>
+            <textarea id="question_why_join" name="question_why_join" required></textarea>
+          </div>
+
+          <button type="submit" class="form-button">Hantar Pendaftaran</button>
+        </form>
+      </div>
+    </main>
+
+    <footer>
+      <p>Copyright © 2025 Ainations Entertainment (M) Sdn. Bhd.</p>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal-overlay" style="display: none">
+      <div class="modal-content">
+        <h2>Berjaya!</h2>
+        <p>Terima kasih! Pendaftaran anda telah diterima dan akan diproses.</p>
+        <button id="close-modal-btn">OK</button>
+      </div>
+    </div>
+
+    <!-- Firebase -->
+    <script src="js/firebase-config.js?v=1.0" type="module"></script>
+    <script src="js/script.js" type="module"></script>
+  </body>
+</html>

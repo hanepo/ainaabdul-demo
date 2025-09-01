@@ -1,0 +1,92 @@
+/* --- Giga Brain Creative Spotlight Effect --- */
+
+.event-card {
+    position: relative; /* Required for the spotlight pseudo-element */
+    overflow: hidden; /* Keeps the spotlight effect contained */
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border-radius: 10px; /* Ensure the container has rounded corners */
+}
+
+/* The spotlight effect using a pseudo-element */
+.event-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* This is the magic! We create a radial gradient that is transparent
+      at the center (where the mouse is) and fades to black.
+      The --x and --y variables will be controlled by JavaScript.
+    */
+    background: radial-gradient(
+        circle 300px at var(--x, 50%) var(--y, 50%),
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.8) 100%
+    );
+    
+    opacity: 1;
+    transition: opacity 0.4s ease;
+    border-radius: 10px;
+}
+
+/* On hover, we can slightly fade the dark overlay to make the image brighter */
+.event-card:hover::before {
+    opacity: 0.8;
+}
+
+/* We can also add a subtle lift effect to the card itself */
+.event-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Ensure the content inside is visible above the spotlight overlay */
+.event-card-image {
+    transition: filter 0.4s ease;
+    filter: saturate(0.2); /* Make the base image less vibrant */
+}
+
+.event-card:hover .event-card-image {
+    filter: saturate(1); /* Restore full color on hover */
+}
+
+.event-card-content {
+    position: relative; /* Ensures content is above the overlay */
+    z-index: 2;
+}
+
+/* --- Mobile Experience Fix --- */
+/* This targets devices with smaller screens or those that don't support hover */
+@media (max-width: 768px), (hover: none) {
+    /* Disable the main card hover effect */
+    .event-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    /* Hide the spotlight overlay */
+    .event-card::before {
+        display: none;
+    }
+
+    /* Make the image sharp and clear by default */
+    .event-card-image {
+        filter: saturate(1) blur(0px);
+        transform: scale(1);
+    }
+
+    /* Make all content visible by default */
+    .event-card-content {
+        transform: translateY(0);
+    }
+
+    .event-card-content h3,
+    .event-card-content .event-date,
+    .event-card-content .event-venue,
+    .event-card .card-button {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

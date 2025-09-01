@@ -1,0 +1,221 @@
+/* --- Social Media Page Styles --- */
+.social-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.social-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.social-header h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.social-header p {
+    color: var(--text-medium);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    justify-items: center;
+}
+
+/* --- New Flipping Card Styles --- */
+.card {
+    overflow: visible;
+    width: 220px; /* Increased width slightly */
+    height: 300px; /* Increased height slightly */
+    position: relative;
+}
+
+.content {
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 300ms;
+    box-shadow: 0px 0px 10px 1px #000000ee;
+    border-radius: 10px;
+}
+
+.front,
+.back {
+    background-color: #151515;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.back {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Gradient animation for the back of the card */
+.back::before {
+    position: absolute;
+    content: ' ';
+    display: block;
+    width: 160px;
+    height: 160%;
+    animation: rotation_481 5000ms infinite linear;
+}
+
+/* Specific gradients for each social media card */
+.linktree.back::before {
+    background: linear-gradient(90deg, transparent, #43E660, #43E660, #30c551, transparent);
+}
+.instagram.back::before {
+     background: linear-gradient(90deg, transparent, #833ab4, #fd1d1d, #fcb045, transparent);
+}
+.tiktok.back::before {
+     background: linear-gradient(90deg, transparent, #00f2ea, #ff0050, #000000, transparent);
+}
+.twitter.back::before {
+     background: linear-gradient(90deg, transparent, #1DA1F2, #1DA1F2, #A3AAB1, transparent);
+}
+
+
+.back-content {
+    position: absolute;
+    width: 99%;
+    height: 99%;
+    background-color: #151515;
+    border-radius: 10px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.back-content i {
+    font-size: 4rem;
+}
+
+.back-content strong {
+    font-size: 1.5rem;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.card:hover .content {
+    transform: rotateY(180deg);
+}
+
+@keyframes rotation_481 {
+    0% {
+        transform: rotateZ(0deg);
+    }
+    100% {
+        transform: rotateZ(360deg);
+    }
+}
+
+.front {
+    transform: rotateY(180deg);
+    color: white;
+}
+
+.front .front-background-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+    filter: brightness(0.7); /* Dims the image slightly so text is more readable */
+}
+
+
+.front .front-content {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Align content to the bottom */
+    z-index: 2; /* Ensure text is on top of the image */
+}
+
+.front-content .badge {
+    background-color: #00000055;
+    padding: 2px 10px;
+    border-radius: 10px;
+    backdrop-filter: blur(2px);
+    width: fit-content;
+    align-self: flex-start; /* Badge at the top */
+    position: absolute;
+    top: 15px;
+}
+
+.description {
+    box-shadow: 0px 0px 10px 5px #00000088;
+    width: 100%;
+    padding: 10px;
+    background-color: #00000099;
+    backdrop-filter: blur(5px);
+    border-radius: 8px;
+}
+
+.title {
+    font-size: 1.1rem;
+    max-width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.title p {
+    width: 100%;
+}
+
+.card-footer {
+    color: #ffffff88;
+    margin-top: 5px;
+    font-size: 0.8rem;
+}
+
+/* This makes the entire front of the card a clickable link */
+.card-button-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+/* --- Responsive Styles for Mobile --- */
+@media (max-width: 768px) {
+    .social-grid {
+        grid-template-columns: 1fr; /* Single column on smaller screens */
+        gap: 1.5rem;
+    }
+
+    .card {
+        width: 90%; /* Make cards wider on mobile */
+        max-width: 350px; /* But not too wide */
+        height: 400px; /* Taller to fit content comfortably */
+        margin: 0 auto; /* Center the card */
+    }
+
+    .social-header h1 {
+        font-size: 2rem;
+    }
+}

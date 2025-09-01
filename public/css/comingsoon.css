@@ -1,0 +1,110 @@
+/* --- Google Fonts Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Lato:wght@400;700&display=swap');
+
+/* --- New Loader Animation --- */
+.loader {
+    width: 5em;
+    height: 5em;
+    /* Changed colors to match the website theme */
+    background: linear-gradient(-45deg, var(--primary-hover) 0%, var(--primary-color) 100% );
+    animation: spin 3s infinite;
+    margin-bottom: 2rem; /* Added space below the loader */
+}
+
+.loader::before {
+    content: "";
+    z-index: -1;
+    position: absolute;
+    inset: 0;
+    /* Changed colors to match the website theme */
+    background: linear-gradient(-45deg, var(--primary-hover) 0%, var(--primary-color) 100% );
+    transform: translate3d(0, 0, 0) scale(0.95);
+    filter: blur(20px);
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(-45deg);
+    }
+    50% {
+        transform: rotate(-360deg);
+        border-radius: 50%;
+    }
+    100% {
+        transform: rotate(-45deg);
+    }
+}
+
+
+/* --- Coming Soon Specific Styles --- */
+.coming-soon-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 60vh; /* Takes up a good portion of the screen */
+    padding: 2rem;
+}
+
+.coming-soon-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    /* --- Animation --- */
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.coming-soon-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-medium);
+    margin-bottom: 2rem;
+    max-width: 500px;
+}
+
+.countdown-timer {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-light);
+    letter-spacing: 0.5rem;
+    /* --- Animation --- */
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* --- Keyframe Animations --- */
+
+/* Glow effect for the main title */
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color), 0 0 30px #000;
+    }
+    to {
+        text-shadow: 0 0 20px var(--primary-hover), 0 0 30px var(--primary-color), 0 0 40px #000;
+    }
+}
+
+/* Pulse effect for the countdown text */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .coming-soon-title {
+        font-size: 2.5rem;
+    }
+    .countdown-timer {
+        font-size: 1.8rem;
+        letter-spacing: 0.3rem;
+    }
+}

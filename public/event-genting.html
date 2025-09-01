@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Registration - AINATIONS Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" type="image/png" href="./images/LOGOAINATIONS.png">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="./images/LOGOAINATIONS.png" alt="Ainations FC Logo" />
+                <span>AINATIONS</span>
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mediasocial.html">Social Media</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="register.html">Join Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="form-container-full event-poster-page">
+
+            <img src="images/AIM24.PNG" alt="Aim24 Event Poster" class="event-poster-image">
+
+            <div id="event-form-container">
+                <h2>REGISTRATION FORM AIM24</h2>
+                
+                <div class="event-details">
+                    <p><strong>Venue:</strong> Arena Of Stars, Genting Highland</p>
+                    <p><strong>Date:</strong> 13 September 2025</p>
+                    <p><strong>Calltime:</strong> 7:30 PM</p>
+                    <p><strong>Dresscode:</strong> TBA</p>
+                </div><br>
+                <p class="form-subtitle"><em>*Sila isikan maklumat berikut dengan lengkap dan betul untuk kegunaan pendaftaran ke team produksi RTM.</em></p>
+
+
+                <form id="event-registration-form">
+                    <div class="form-group">
+                        <label for="event-email">Email *</label>
+                        <input type="email" id="event-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-fullname">Nama Penuh (seperti dalam Kad Pengenalan) *</label>
+                        <input type="text" id="event-fullname" name="fullname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-nickname">Nama yang dikenali Ainations (1 Nama sahaja) *</label>
+                        <input type="text" id="event-nickname" name="nickname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-ic">Nombor Kad Pengenalan (IC - Sila sertakan '-') *</label>
+                        <input type="text" id="event-ic" name="ic" placeholder="e.g., 900101-10-1234" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-phone">No. Telefon *</label>
+                        <input type="tel" id="event-phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-social">Sosial Media *</label>
+                        <input type="text" id="event-social" name="social" placeholder="Contoh - (IG: @ainationsfc, TikTok: @ainationsofficial)" required>
+                    </div>
+                    <button type="submit" class="form-button" id="event-submit-btn">Register for Event</button>
+                </form>
+
+                <div class="telegram-notice">
+                    <p>Untuk maklumat lanjut, sila join group TELEGRAM khas yang disediakan.. :-</p>
+                    <a href="https://t.me/+b__9Wba4BhE0ZmE1" target="_blank" class="telegram-link">Join Telegram Group</a>
+                    <p class="disclaimer">Kami berhak menolak nama anda jika terdapat sebarang kesalahan atau ketidaktelusan semasa pengisian form ini.</p>
+                    <p class="thank-you">Sekian, terima kasih Ainations! ♡</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Connect with Ainations:</p>
+      <div class="social-links">
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/ainationsfc/?hl=en" target="_blank" aria-label="Instagram">
+              <i class="fab fa-instagram"></i>
+          </a>
+          <!-- Linktree (not official in FA, use a leaf icon as alternative) -->
+          <a href="https://linktr.ee/ainationsofficial" target="_blank" aria-label="Linktree">
+              <i class="fas fa-leaf"></i>
+          </a>
+          <!-- TikTok -->
+          <a href="https://www.tiktok.com/@ainationsfc" target="_blank" aria-label="TikTok">
+              <i class="fab fa-tiktok"></i>
+          </a>
+          <!-- X (Twitter) -->
+          <a href="https://x.com/theainations" target="_blank" aria-label="X (Twitter)">
+              <i class="fab fa-x-twitter"></i>
+          </a>
+      </div>
+      <p>Copyright © 2025 Ainations Entertainment (M) Sdn. Bhd.</p>
+    </footer>
+
+    <div id="success-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2>You're In!</h2>
+            <p>Your registration for the event has been confirmed. We will contact you with more details.</p>
+            <button id="close-modal-btn">Awesome!</button>
+        </div>
+    </div>
+
+    <script src="js/firebase-config.js?v=1.0" type="module"></script>
+    <script src="js/event-genting.js?v=1.0" type="module"></script>
+    <script src="js/events.js" type="module"></script>
+    <script src="js/script.js" type="module"></script>
+
+</body>
+</html>

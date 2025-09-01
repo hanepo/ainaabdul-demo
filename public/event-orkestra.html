@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orkestra Tradisional Malaysia X Aina Abdul - AINATIONS Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css?v=1.1" />
+    <link rel="icon" type="image/png" href="./images/LOGOAINATIONS.png">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="./images/LOGOAINATIONS.png" alt="Ainations FC Logo" />
+                <span>AINATIONS</span>
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mediasocial.html">Social Media</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="register.html">Join Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="form-container-full event-poster-page">
+            <img src="images/POSTER OTM .png" alt="Orkestra Tradisional Malaysia Event Poster" class="event-poster-image">
+            
+            <div id="event-form-container">
+                <h2>REGISTRATION FORM</h2>
+                
+                <div class="event-details">
+                    <p><strong>Event:</strong> Orkestra Tradisional Malaysia “Sound Of Malaysia”</p>
+                    <p><strong>Venue:</strong> Dewan Besar, Aras 12 Le Quadri Kuala Lumpur</p>
+                    <p><strong>Calltime:</strong> 7:30 PM</p>
+                    <p><strong>Dresscode:</strong> Smart Casual</p>
+                </div><br>
+                <p class="form-subtitle"><em>*Sila isikan maklumat berikut dengan lengkap dan betul untuk kegunaan pendaftaran ke team produksi UCSI.</em></p>
+
+                <form id="event-registration-form">
+                    
+                    <div class="form-group">
+                        <label>Ainations Status *</label>
+                        <div class="radio-group">
+                            <input type="radio" id="member" name="membership" value="Member" checked>
+                            <label for="member">Ainations Official</label>
+                        </div>
+                        <div class="radio-group">
+                            <input type="radio" id="non-member" name="membership" value="Non-Member">
+                            <label for="non-member">Non-Ainations</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group hidden" id="referred-by-group">
+                        <label for="event-referred-by">Sila nyatakan nama Ainations Official yang bertanggungjawab di atas anda (Untuk Non Ainations)*</label>
+                        <input type="text" id="event-referred-by" name="referredBy">
+                        <div class="error-text-form" id="referral-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-email">Email *</label>
+                        <input type="email" id="event-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-fullname">Nama Penuh (seperti dalam Kad Pengenalan) *</label>
+                        <input type="text" id="event-fullname" name="fullname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-nickname">Nama Panggilan di dalam Ainations *</label>
+                        <input type="text" id="event-nickname" name="nickname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-ic">Nombor Kad Pengenalan (IC) *</label>
+                        <input type="text" id="event-ic" name="ic" placeholder="e.g., 900101-10-1234" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-phone">No. Telefon *</label>
+                        <input type="tel" id="event-phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-social">Sosial Media *</label>
+                        <input type="text" id="event-social" name="social" placeholder="Contoh - (IG: @ainationsfc)" required>
+                    </div>
+                    <button type="submit" class="form-button" id="event-submit-btn">Submit Registration</button>
+                </form>
+
+                <div class="telegram-notice">
+                    <p>Untuk maklumat lanjut, sila join group TELEGRAM khas yang disediakan.. :-</p>
+                    <a href="https://t.me/+51r8qQGb9JwyZWFl" target="_blank" class="telegram-link">Join Telegram Group</a>
+                    <p class="thank-you">Sekian, terima kasih Ainations! ♡</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Copyright © 2025 Ainations Entertainment (M) Sdn. Bhd.</p>
+    </footer>
+
+    <div id="success-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2>Registration Sent!</h2>
+            <p>Your registration has been received. We will contact you with more details.</p>
+            <button id="close-modal-btn">OK</button>
+        </div>
+    </div>
+
+    <script src="js/firebase-config.js?v=1.1" type="module"></script>
+    <script src="js/event-orkestra.js?v=1.2" type="module"></script>
+    <script src="js/script.js" type="module"></script>
+
+</body>
+</html>
