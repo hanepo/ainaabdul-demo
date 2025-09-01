@@ -9,12 +9,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     const eventFormContainer = document.getElementById('event-form-container');
     const eventFullMessage = document.createElement('div');
 
-    // --- NEW: More stylish "Registration Closed" message ---
     eventFullMessage.innerHTML = `
         <div class="event-closed-container">
-            <div class="closed-icon">
-                <i class="fas fa-lock"></i>
-            </div>
+            <div class="closed-icon"><i class="fas fa-lock"></i></div>
             <h2>Registration Closed</h2>
             <p>Thank you for your interest! All available spots for this event have been filled.</p>
             <p class="follow-us">Follow our social media for news on future events!</p>
@@ -34,10 +31,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (eventForm) eventForm.style.display = 'none';
             const telegramNotice = document.querySelector('.telegram-notice');
             if (telegramNotice) telegramNotice.style.display = 'none';
-
             const formSubtitle = document.querySelector('.form-subtitle');
             if (formSubtitle) formSubtitle.style.display = 'none';
-            
             if (eventFormContainer) eventFormContainer.appendChild(eventFullMessage);
         }
     } catch (e) {
@@ -48,6 +43,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (eventForm) {
         eventForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+
+            // --- START: New Validation Logic ---
+            const email = eventForm.email.value.trim();
+            const fullName = eventForm.fullname.value.trim();
+            const nickname = eventForm.nickname.value.trim();
+            const ic = eventForm.ic.value.trim();
+            const phone = eventForm.phone.value.trim();
+            const social = eventForm.social.value.trim();
+
+            if (!email || !fullName || !nickname || !ic || !phone || !social) {
+                alert("Please fill out all required fields.");
+                return; // Stop the function
+            }
+            // --- END: New Validation Logic ---
+
             if(submitBtn) {
                 submitBtn.disabled = true;
                 submitBtn.textContent = 'Submitting...';
@@ -61,12 +71,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             const formData = {
-                email: eventForm.email.value,
-                fullName: eventForm.fullname.value,
-                nickname: eventForm.nickname.value,
-                icNumber: eventForm.ic.value,
-                phone: eventForm.phone.value,
-                socialMedia: eventForm.social.value,
+                email: email,
+                fullName: fullName,
+                nickname: nickname,
+                icNumber: ic,
+                phone: phone,
+                socialMedia: social,
                 submittedAt: new Date()
             };
 
